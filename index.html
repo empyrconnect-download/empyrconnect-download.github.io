@@ -803,7 +803,8 @@
         var aBtn = document.getElementById('android-btn');
         var aLabel = document.getElementById('android-btn-label');
         var aDesc = document.getElementById('android-desc');
-        var aUrl = safeHttpsUrl(cfg.androidUrl);\n        // Replace the retired legacy release URL with the current official EMPYR CONNECT release.\n        if (!aUrl || aUrl.indexOf('delacruzk1229-source/EMPYR-ONE/releases/') !== -1) {\n          aUrl = 'https://github.com/empyrconnect-download/EMPYR-CONNECT/releases/download/latest/EMPYR-CONNECT.apk';\n        }
+        // Always use the permanent GitHub release URL so stale Firestore portal settings cannot break downloads.
+        var aUrl = 'https://github.com/empyrconnect-download/EMPYR-CONNECT/releases/download/latest/EMPYR-CONNECT.apk';
         if (cfg.androidStatus === 'PLAY_STORE' && aUrl) {
           aChip.textContent = 'Google Play';
           aChip.className = 'status-chip live';
