@@ -803,31 +803,15 @@
         var aBtn = document.getElementById('android-btn');
         var aLabel = document.getElementById('android-btn-label');
         var aDesc = document.getElementById('android-desc');
-        // Always use the permanent GitHub release URL so stale Firestore portal settings cannot break downloads.
+        // Android APK is the official live download. Ignore stale Firestore status/URL values.
         var aUrl = 'https://github.com/empyrconnect-download/EMPYR-CONNECT/releases/download/latest/EMPYR-CONNECT.apk';
-        if (cfg.androidStatus === 'PLAY_STORE' && aUrl) {
-          aChip.textContent = 'Google Play';
-          aChip.className = 'status-chip live';
-          aBtn.href = aUrl;
-          aBtn.className = 'btn btn-gold';
-          aBtn.removeAttribute('aria-disabled');
-          aLabel.textContent = 'Get it on Google Play';
-          aDesc.textContent = 'Download the official EMPYR CONNECT app directly from Google Play Store.';
-        } else if (cfg.androidStatus === 'COMING_SOON') {
-          aChip.textContent = 'Coming Soon';
-          aChip.className = 'status-chip soon';
-          aBtn.removeAttribute('href');
-          aBtn.className = 'btn btn-disabled';
-          aBtn.setAttribute('aria-disabled', 'true');
-          aLabel.textContent = 'Android Coming Soon';
-        } else if (aUrl) {
-          aChip.textContent = 'APK Available';
-          aChip.className = 'status-chip live';
-          aBtn.href = aUrl;
-          aBtn.className = 'btn btn-gold';
-          aBtn.removeAttribute('aria-disabled');
-          aLabel.textContent = 'Download Android APK';
-        }
+        aChip.textContent = 'APK Available';
+        aChip.className = 'status-chip live';
+        aBtn.href = aUrl;
+        aBtn.className = 'btn btn-gold';
+        aBtn.removeAttribute('aria-disabled');
+        aLabel.textContent = 'Download Android APK';
+        aDesc.textContent = 'Get the official signed EMPYR CONNECT Android app from our verified release host.';
 
         // iOS
         var iChip = document.getElementById('ios-status-chip');
