@@ -601,7 +601,7 @@
             <div class="meta-line" id="android-meta">Version 1.0 • Android 7.0+</div>
           </div>
           <div>
-            <a id="android-btn" class="btn btn-gold" href="https://github.com/delacruzk1229-source/EMPYR-ONE/releases/latest/download/EMPYR-CONNECT.apk" rel="noopener noreferrer">
+            <a id="android-btn" class="btn btn-gold" href="https://github.com/empyrconnect-download/EMPYR-CONNECT/releases/download/latest/EMPYR-CONNECT.apk" rel="noopener noreferrer">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                 <polyline points="7 10 12 15 17 10"></polyline>
@@ -803,7 +803,7 @@
         var aBtn = document.getElementById('android-btn');
         var aLabel = document.getElementById('android-btn-label');
         var aDesc = document.getElementById('android-desc');
-        var aUrl = safeHttpsUrl(cfg.androidUrl);
+        var aUrl = safeHttpsUrl(cfg.androidUrl);\n        // Replace the retired legacy release URL with the current official EMPYR CONNECT release.\n        if (!aUrl || aUrl.indexOf('delacruzk1229-source/EMPYR-ONE/releases/') !== -1) {\n          aUrl = 'https://github.com/empyrconnect-download/EMPYR-CONNECT/releases/download/latest/EMPYR-CONNECT.apk';\n        }
         if (cfg.androidStatus === 'PLAY_STORE' && aUrl) {
           aChip.textContent = 'Google Play';
           aChip.className = 'status-chip live';
