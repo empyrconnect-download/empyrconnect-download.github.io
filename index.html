@@ -598,7 +598,6 @@
             </div>
             <h2>Download for Android</h2>
             <p id="android-desc">Get the official signed EMPYR CONNECT Android app directly from our verified release host.</p>
-            <div class="meta-line" id="android-meta">Version 1.0 • Android 7.0+</div>
           </div>
           <div>
             <a id="android-btn" class="btn btn-gold" href="https://github.com/delacruzk1229-source/EMPYR-ONE/releases/download/latest/EMPYR-CONNECT.apk" rel="noopener noreferrer">
@@ -757,19 +756,6 @@
       }
 
       function applyPortalConfig(cfg) {
-        if (cfg.latestVersion) {
-          document.getElementById('release-version').textContent = cfg.latestVersion;
-          document.getElementById('android-meta').textContent = 'Version ' + cfg.latestVersion + ' • ' + (cfg.minRequirements || 'Android 7.0+');
-        }
-        if (cfg.releaseDate) {
-          var parsedReleaseDate = new Date(cfg.releaseDate);
-          document.getElementById('release-date').textContent = !isNaN(parsedReleaseDate.getTime())
-            ? new Intl.DateTimeFormat('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }).format(parsedReleaseDate)
-            : cfg.releaseDate;
-        }
-        if (cfg.minRequirements) {
-          document.getElementById('release-req').textContent = cfg.minRequirements;
-        }
         // Keep the public-facing feature highlights curated in this page.
         // Ignore legacy releaseNotes values from remote config so internal/technical copy
         // cannot overwrite the visitor-facing content.
