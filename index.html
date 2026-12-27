@@ -681,7 +681,7 @@
               </div>
               <div class="stat-box">
                 <div class="k">Release Date</div>
-                <div class="v" id="release-date">December 2026</div>
+                <div class="v" id="release-date">Sunday, December 27, 2026</div>
               </div>
               <div class="stat-box">
                 <div class="k">Android Requirement</div>
@@ -692,7 +692,7 @@
                 <div class="v">HTTPS Verified</div>
               </div>
             </div>
-            <div class="section-eyebrow" style="margin-top:8px;">What's New</div>
+            <div class="section-eyebrow" style="margin-top:8px;">Key Features</div>
             <div class="notes-list" id="release-notes">• Official EMPYR CONNECT launch with Google Sign-In
 • Digital Membership Card with live scannable QR verification
 • Community Photo Feed with multi-photo carousels, likes, and comments
@@ -706,8 +706,7 @@
           <div>
             <div class="section-eyebrow">Official App QR Code</div>
             <h2>Scan to Download</h2>
-            <p style="margin-bottom:6px;">Always links to the official branded download portal—never an outdated APK file.</p>
-          </div>
+            </div>
           <div class="qr-frame">
             <img src="/download/empyr-download-qr.png" alt="QR code for https://empyrconnect-download.github.io/" />
           </div>
@@ -722,11 +721,6 @@
         </article>
       </section>
 
-      <aside class="admin-note">
-        <div>
-          <strong>Portal Administration:</strong> Authorized administrators can update download URLs, latest version details, release notes, and platform availability securely inside <strong>EMPYR CONNECT → Admin Console → Portal</strong>. Unauthorized changes are blocked by Firestore security rules.
-        </div>
-      </aside>
     </main>
 
     <footer>
@@ -789,7 +783,10 @@
           document.getElementById('android-meta').textContent = 'Version ' + cfg.latestVersion + ' • ' + (cfg.minRequirements || 'Android 7.0+');
         }
         if (cfg.releaseDate) {
-          document.getElementById('release-date').textContent = cfg.releaseDate;
+          var parsedReleaseDate = new Date(cfg.releaseDate);
+          document.getElementById('release-date').textContent = !isNaN(parsedReleaseDate.getTime())
+            ? new Intl.DateTimeFormat('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }).format(parsedReleaseDate)
+            : cfg.releaseDate;
         }
         if (cfg.minRequirements) {
           document.getElementById('release-req').textContent = cfg.minRequirements;
