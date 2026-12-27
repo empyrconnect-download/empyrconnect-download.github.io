@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EMPYR CONNECT — Official Download Portal | EMPYR INTERNATIONAL</title>
   <meta name="description" content="Official download portal for EMPYR CONNECT by EMPYR INTERNATIONAL. Together We Rise." />
-  <link rel="canonical" href="https://empyrconnect-download.github.io/download/" />
+  <link rel="canonical" href="https://empyrconnect-download.github.io/" />
   <link rel="icon" type="image/png" href="./empyr-emblem.png" />
   <meta property="og:title" content="EMPYR CONNECT — Official Download Portal" />
   <meta property="og:description" content="Stay connected with the EMPYR INTERNATIONAL community. Access announcements, events, member updates, and more through EMPYR CONNECT." />
-  <meta property="og:url" content="https://empyrconnect-download.github.io/download/" />
-  <meta property="og:image" content="https://empyrconnect-download.github.io/download//empyr-emblem.png" />
+  <meta property="og:url" content="https://empyrconnect-download.github.io/" />
+  <meta property="og:image" content="https://empyrconnect-download.github.io//empyr-emblem.png" />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -553,7 +553,7 @@
 
   <div class="page-shell">
     <header class="topbar">
-      <a class="brand-mini" href="https://empyrconnect-download.github.io/download/">
+      <a class="brand-mini" href="https://empyrconnect-download.github.io/">
         <img src="./empyr-emblem.png" alt="EMPYR INTERNATIONAL official emblem" />
         <span>EMPYR INTERNATIONAL</span>
       </a>
@@ -579,7 +579,7 @@
             <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
             <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
           </svg>
-          <span>https://empyrconnect-download.github.io/download/</span>
+          <span>https://empyrconnect-download.github.io/</span>
         </div>
       </section>
 
@@ -601,7 +601,7 @@
             <div class="meta-line" id="android-meta">Version 1.0 • Android 7.0+</div>
           </div>
           <div>
-            <a id="android-btn" class="btn btn-gold" href="https://github.com/delacruzk1229-source/EMPYR-ONE/releases/latest/download/EMPYR-CONNECT.apk" rel="noopener noreferrer">
+            <a id="android-btn" class="btn btn-gold" href="https://github.com/delacruzk1229-source/EMPYR-ONE/releases/download/latest/EMPYR-CONNECT.apk" rel="noopener noreferrer">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                 <polyline points="7 10 12 15 17 10"></polyline>
@@ -709,10 +709,10 @@
             <p style="margin-bottom:6px;">Always links to the official branded download portal—never an outdated APK file.</p>
           </div>
           <div class="qr-frame">
-            <img src="./empyr-download-qr.png" alt="QR code for https://empyrconnect-download.github.io/download/" />
+            <img src="./empyr-download-qr.svg" alt="QR code for https://empyrconnect-download.github.io/" />
           </div>
           <div class="qr-actions">
-            <a class="btn btn-gold" href="./empyr-download-qr.png" download="EMPYR-CONNECT-Download-QR.png">
+            <a class="btn btn-gold" href="./empyr-download-qr.svg" download="EMPYR-CONNECT-Download-QR.png">
               Download QR Code (PNG)
             </a>
             <button type="button" class="btn btn-outline" id="copy-link-btn">
@@ -731,7 +731,7 @@
 
     <footer>
       <div class="f-brand">EMPYR INTERNATIONAL</div>
-      <p>TOGETHER WE RISE. • Official Portal: https://empyrconnect-download.github.io/download/</p>
+      <p>TOGETHER WE RISE. • Official Portal: https://empyrconnect-download.github.io/</p>
     </footer>
   </div>
 
@@ -758,7 +758,7 @@
       }
 
       document.getElementById('copy-link-btn').addEventListener('click', function () {
-        var target = 'https://empyrconnect-download.github.io/download/';
+        var target = 'https://empyrconnect-download.github.io/';
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(target).then(function () {
             showToast('Copied official download link!');
@@ -827,6 +827,15 @@
           aBtn.removeAttribute('aria-disabled');
           aLabel.textContent = 'Download Android APK';
         }
+
+        // Always use the official rolling latest APK. Ignore stale remote Android URLs/status.
+        aChip.textContent = 'APK Available';
+        aChip.className = 'status-chip live';
+        aBtn.href = 'https://github.com/delacruzk1229-source/EMPYR-ONE/releases/download/latest/EMPYR-CONNECT.apk';
+        aBtn.className = 'btn btn-gold';
+        aBtn.removeAttribute('aria-disabled');
+        aLabel.textContent = 'Download Android APK';
+        aDesc.textContent = 'Get the official signed EMPYR CONNECT Android app from our latest release.';
 
         // iOS
         var iChip = document.getElementById('ios-status-chip');
