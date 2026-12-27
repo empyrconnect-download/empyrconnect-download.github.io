@@ -791,9 +791,9 @@
         if (cfg.minRequirements) {
           document.getElementById('release-req').textContent = cfg.minRequirements;
         }
-        if (cfg.releaseNotes) {
-          document.getElementById('release-notes').textContent = cfg.releaseNotes;
-        }
+        // Keep the public-facing feature highlights curated in this page.
+        // Ignore legacy releaseNotes values from remote config so internal/technical copy
+        // cannot overwrite the visitor-facing content.
 
         // Android
         var aChip = document.getElementById('android-status-chip');
