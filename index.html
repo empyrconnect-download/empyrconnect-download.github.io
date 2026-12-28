@@ -10,7 +10,7 @@
   <meta property="og:title" content="EMPYR CONNECT — Official Download Portal" />
   <meta property="og:description" content="Stay connected with the EMPYR INTERNATIONAL community. Access announcements, events, member updates, and more through EMPYR CONNECT." />
   <meta property="og:url" content="https://empyrconnect-download.github.io/" />
-  <meta property="og:image" content="https://empyrconnect-download.github.io//empyr-emblem.png" />
+  <meta property="og:image" content="https://empyrconnect-download.github.io/download/empyr-emblem.png" />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -594,10 +594,10 @@
                   <path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993s-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993s-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.2439 13.8533 7.8508 12 7.8508s-3.5902.3931-5.1367 1.0989L4.841 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3435-4.1021-2.6892-7.5743-6.1185-9.4396"/>
                 </svg>
               </div>
-              <span id="android-status-chip" class="status-chip live">Migration Test</span>
+              <span id="android-status-chip" class="status-chip live">Available</span>
             </div>
             <h2>Download for Android</h2>
-            <p id="android-desc">Download EMPYR CONNECT migration test build 1.0.654. This is a test release, not the production build.</p>
+            <p id="android-desc">Get the latest EMPYR CONNECT app for Android.</p>
           </div>
           <div>
             <a id="android-btn" class="btn btn-gold" href="https://github.com/delacruzk1229-source/EMPYR-ONE/releases/download/migration-test/EMPYR-CONNECT.apk" rel="noopener noreferrer">
@@ -606,12 +606,12 @@
                 <polyline points="7 10 12 15 17 10"></polyline>
                 <line x1="12" y1="15" x2="12" y2="3"></line>
               </svg>
-              <span id="android-btn-label">Download Migration Test APK</span>
+              <span id="android-btn-label">Download Android APK</span>
             </a>
             <details class="install-box">
               <summary>Android installation instructions</summary>
               <ol>
-                <li>Tap <strong>Download Migration Test APK</strong> above.</li>
+                <li>Tap <strong>Download Android APK</strong> above.</li>
                 <li>Open the downloaded <code>EMPYR-CONNECT.apk</code> file.</li>
                 <li>If prompted, enable <strong>Install unknown apps</strong> for your browser.</li>
                 <li>Tap <strong>Install</strong>, open EMPYR CONNECT, and sign in with Google.</li>
@@ -756,13 +756,13 @@
         var aDesc = document.getElementById('android-desc');
         // Android APK is the official live download. Ignore stale Firestore status/URL values.
         var aUrl = 'https://github.com/delacruzk1229-source/EMPYR-ONE/releases/download/migration-test/EMPYR-CONNECT.apk';
-        aChip.textContent = 'Migration Test';
+        aChip.textContent = 'Available';
         aChip.className = 'status-chip live';
         aBtn.href = aUrl;
         aBtn.className = 'btn btn-gold';
         aBtn.removeAttribute('aria-disabled');
-        aLabel.textContent = 'Download Migration Test APK';
-        aDesc.textContent = 'Download EMPYR CONNECT migration test build 1.0.654. This is a test release, not the production build.';
+        aLabel.textContent = 'Download Android APK';
+        aDesc.textContent = 'Get the latest EMPYR CONNECT app for Android.';
 
         // iOS
         var iChip = document.getElementById('ios-status-chip');
